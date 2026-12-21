@@ -12,4 +12,6 @@ public interface CustomerService {
     void deleteCustomerById(Integer id);
 
     void updateCustomerById(Integer id, CustomerDto customerDto);
+
+    CustomerDto searchById(Integer id);
 }

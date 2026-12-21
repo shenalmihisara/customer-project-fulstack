@@ -53,4 +53,9 @@ public class CustomerServiceImpl implements CustomerService {
 
         customerRepository.save(customerEntity);
     }
+
+    @Override
+    public CustomerDto searchById(Integer id) {
+        return mapper.convertValue(customerRepository.findById(id), CustomerDto.class);
+    }
 }

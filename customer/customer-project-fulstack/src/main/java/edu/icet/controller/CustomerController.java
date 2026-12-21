@@ -34,4 +34,8 @@ public class CustomerController {
         customerService.updateCustomerById(id, customerDto);
     }
 
+    @GetMapping("/getCustomerById/{id}")
+    public CustomerDto getCustomerById(@PathVariable Integer id){
+        return customerService.searchById(id);
+    }
 }

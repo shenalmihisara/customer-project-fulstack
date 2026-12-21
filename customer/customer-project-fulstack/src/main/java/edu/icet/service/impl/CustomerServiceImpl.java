@@ -10,6 +10,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -38,5 +39,18 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     public void deleteCustomerById(Integer id) {
         customerRepository.deleteById(id);
+    }
+
+    @Override
+    public void updateCustomerById(Integer id, CustomerDto customerDto) {
+        Optional<CustomerEntity> customer = customerRepository.findById(id);
+
+        CustomerEntity customerEntity = customer.get();
+
+        customerEntity.setName(customerDto.getName());
+        customerEntity.setAge(customerDto.getAge());
+        customerEntity.setAddress(customerDto.getAddress());
+
+        customerRepository.save(customerEntity);
     }
 }

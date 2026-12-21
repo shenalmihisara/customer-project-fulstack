@@ -29,4 +29,9 @@ public class CustomerController {
         customerService.deleteCustomerById(id);
     }
 
+    @PutMapping("/updateById/{id}")
+    public void updateCustomerById(@PathVariable Integer id, @RequestBody CustomerDto customerDto){
+        customerService.updateCustomerById(id, customerDto);
+    }
+
 }

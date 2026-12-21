@@ -10,4 +10,6 @@ public interface CustomerService {
     List<CustomerDto> getAllCustomer();
 
     void deleteCustomerById(Integer id);
+
+    void updateCustomerById(Integer id, CustomerDto customerDto);
 }

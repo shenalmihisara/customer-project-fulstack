@@ -14,4 +14,6 @@ public interface CustomerService {
     void updateCustomerById(Integer id, CustomerDto customerDto);
 
     CustomerDto searchById(Integer id);
+
+    List<CustomerDto> SearchCustomerByName(String name);
 }

@@ -58,4 +58,15 @@ public class CustomerServiceImpl implements CustomerService {
     public CustomerDto searchById(Integer id) {
         return mapper.convertValue(customerRepository.findById(id), CustomerDto.class);
     }
+
+    @Override
+    public List<CustomerDto> SearchCustomerByName(String name) {
+        List<CustomerEntity> byName = customerRepository.findByName(name);
+        List<CustomerDto> customerDtoList = new ArrayList<>();
+
+        byName.forEach(CustomerEntity ->
+                customerDtoList.add(mapper.convertValue(CustomerEntity, CustomerDto.class)));
+
+        return customerDtoList;
+    }
 }

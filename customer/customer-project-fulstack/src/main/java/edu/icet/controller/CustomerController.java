@@ -35,7 +35,12 @@ public class CustomerController {
     }
 
     @GetMapping("/getCustomerById/{id}")
-    public CustomerDto getCustomerById(@PathVariable Integer id){
+    public CustomerDto SearchCustomerById(@PathVariable Integer id){
         return customerService.searchById(id);
+    }
+
+    @GetMapping("/getCustomerByName/{name}")
+    public List<CustomerDto> SearchCustomerByName(@PathVariable String name){
+        return customerService.SearchCustomerByName(name);
     }
 }
